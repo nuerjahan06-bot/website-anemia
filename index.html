@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Edukasi Pencegahan Anemia — SMK Al-Baisuqi</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            paper: '#FAF8F5',
+            surface: '#FFFFFF',
+            ink: '#1E293B',
+            muted: '#64748B',
+            coral: {
+              DEFAULT: '#E05A47',
+              light: '#FDF1EF',
+              dark: '#C44736'
+            },
+            sage: {
+              DEFAULT: '#3A7D6B',
+              light: '#EEF6F4',
+              dark: '#2D6354'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1E293B;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: contain;
+    }
+
+    /* Animasi Transisi Slide */
+    .slide-enter {
+      animation: slideFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes slideFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Custom Scrollbar Halus */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 99px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-coral-light selection:text-coral">
+
+  <!-- ==================== HALAMAN LOGIN ==================== -->
+  <div id="login-view" class="min-h-screen flex items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-md bg-white border border-stone-200/90 rounded-3xl p-6 sm:p-8 shadow-sm slide-enter">
+      <!-- Badge Sekolah -->
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-coral-light text-coral text-xs font-semibold tracking-wide mb-5">
+        <i data-lucide="heart-pulse" class="w-3.5 h-3.5"></i>
+        <span>SMK AL-BAISUQI • RUANG EDUKASI SISWI</span>
+      </div>
+
+      <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-ink tracking-tight leading-snug mb-2">
+        Halo, Selamat Datang!
+      </h1>
+      <p class="text-sm text-muted leading-relaxed mb-6">
+        Isi data singkatmu di bawah ini untuk membuka materi interaktif seputar pencegahan anemia pada remaja putri.
+      </p>
+
+      <form id="login-form" class="space-y-4">
+        <!-- Input Nama -->
+        <div>
+          <label for="input-nama" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-1.5">
+            Nama Lengkap
+          </label>
+          <div class="relative">
+            <input 
+              type="text" 
+              id="input-nama" 
+              required
+              placeholder="Contoh: Siti Aisyah"
+              class="w-full px-4 py-3 bg-paper border border-stone-200 rounded-xl text-sm text-ink placeholder:text-stone-400 focus:outline-none focus:border-coral focus:ring-2 focus:ring-coral/15 transition"
+            />
+          </div>
+        </div>
+
+        <!-- Input Kelas -->
+        <div>
+          <label for="input-kelas" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-1.5">
+            Kelas
+          </label>
+          <select 
+            id="input-kelas" 
+            required
+            class="w-full px-4 py-3 bg-paper border border-stone-200 rounded-xl text-sm text-ink focus:outline-none focus:border-coral focus:ring-2 focus:ring-coral/15 transition appearance-none"
+          >
+            <option value="" disabled selected>Pilih kelasmu saat ini...</option>
+            <option value="Kelas X">Kelas X (10)</option>
+            <option value="Kelas XI">Kelas XI (11)</option>
+            <option value="Kelas XII">Kelas XII (12)</option>
+          </select>
+        </div>
+
+        <!-- Input Jurusan -->
+        <div>
+          <label for="input-jurusan" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-1.5">
+            Jurusan / Kompetensi Keahlian
+          </label>
+          <input 
+            type="text" 
+            id="input-jurusan" 
+            required
+            placeholder="Contoh: TKJ / AKL / MPLB / Tata Busana"
+            class="w-full px-4 py-3 bg-paper border border-stone-200 rounded-xl text-sm text-ink placeholder:text-stone-400 focus:outline-none focus:border-coral focus:ring-2 focus:ring-coral/15 transition"
+          />
+        </div>
+
+        <!-- Pesan Error Validasi -->
+        <p id="login-error" class="hidden text-xs text-coral font-medium pt-1">
+          Mohon lengkapi nama, kelas, dan jurusanmu terlebih dahulu.
+        </p>
+
+        <button 
+          type="submit"
+          class="w-full mt-2 py-3.5 px-5 bg-coral hover:bg-coral-dark active:scale-[0.99] text-white font-display font-bold text-sm rounded-xl transition flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+        >
+          <span>Mulai Baca Materi</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </form>
+
+      <p class="text-[11px] text-center text-muted mt-6">
+        Materi disusun ringkas agar mudah dipahami dan dipraktikkan sehari-hari.
+      </p>
+    </div>
+  </div>
+
+  <!-- ==================== HALAMAN SLIDE MATERI ==================== -->
+  <div id="app-view" class="hidden min-h-screen flex flex-col justify-between">
+    
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-paper/90 backdrop-blur-md border-b border-stone-200/80">
+      <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+        <!-- Info Siswi Login -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-full bg-coral-light text-coral font-display font-bold text-xs flex items-center justify-center shrink-0" id="user-avatar">
+            S
+          </div>
+          <div class="min-w-0">
+            <p class="text-xs font-bold text-ink truncate" id="display-nama">Nama Siswi</p>
+            <p class="text-[11px] text-muted truncate" id="display-kelas-jurusan">Kelas • Jurusan</p>
+          </div>
+        </div>
+
+        <!-- Tombol Daftar Isi & Keluar -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button 
+            onclick="toggleTocModal()"
+            class="px-3 py-1.5 rounded-lg bg-white border border-stone-200 text-xs font-semibold text-ink hover:bg-stone-50 transition flex items-center gap-1.5 cursor-pointer"
+            title="Daftar Slide"
+          >
+            <i data-lucide="list" class="w-3.5 h-3.5 text-coral"></i>
+            <span id="slide-counter-badge">1 / 10</span>
+          </button>
+          <button 
+            onclick="logoutUser()"
+            class="p-1.5 rounded-lg bg-white border border-stone-200 text-muted hover:text-coral hover:border-coral/40 transition cursor-pointer"
+            title="Ganti Identitas / Keluar"
+          >
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-1 bg-stone-200/70">
+        <div id="progress-bar" class="h-full bg-coral transition-all duration-300 ease-out" style="width: 10%;"></div>
+      </div>
+    </header>
+
+    <!-- Main Slide Container -->
+    <main id="slide-touch-area" class="flex-1 flex items-center justify-center px-4 py-6 sm:py-10">
+      <div class="w-full max-w-3xl">
+        <div id="slide-card" class="bg-white border border-stone-200/90 rounded-3xl p-6 sm:p-10 shadow-sm min-h-[430px] flex flex-col justify-between slide-enter">
+          <!-- Konten Slide Akan Dirender Oleh JavaScript -->
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Navigation Controls -->
+    <footer class="sticky bottom-0 z-20 bg-paper/95 backdrop-blur-md border-t border-stone-200/80">
+      <div class="max-w-3xl mx-auto px-4 pt-4 pb-18 flex items-center justify-between gap-4">
+        <button 
+          id="btn-prev"
+          onclick="prevSlide()"
+          class="px-4 py-2.5 rounded-xl bg-white border border-stone-200 text-sm font-semibold text-ink hover:bg-stone-50 disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-2 cursor-pointer"
+        >
+          <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          <span>Sebelumnya</span>
+        </button>
+
+        <!-- Indikator Titik (Dots) untuk Layar Desktop/Tablet -->
+        <div id="slide-dots" class="hidden sm:flex items-center gap-1.5"></div>
+
+        <button 
+          id="btn-next"
+          onclick="nextSlide()"
+          class="px-5 py-2.5 rounded-xl bg-coral hover:bg-coral-dark text-white text-sm font-semibold transition flex items-center gap-2 shadow-sm cursor-pointer"
+        >
+          <span id="btn-next-text">Lanjut</span>
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== MODAL DAFTAR SLIDE (TOC) ==================== -->
+  <div id="toc-modal" class="hidden fixed inset-0 z-50 bg-ink/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl p-6 max-h-[80vh] flex flex-col shadow-xl">
+      <div class="flex items-center justify-between pb-4 border-b border-stone-100">
+        <div>
+          <h3 class="font-display font-bold text-base text-ink">Daftar Materi Slide</h3>
+          <p class="text-xs text-muted">Pilih topik yang ingin langsung kamu baca</p>
+        </div>
+        <button onclick="toggleTocModal()" class="p-2 rounded-full hover:bg-stone-100 text-muted cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="toc-list" class="overflow-y-auto py-3 space-y-1.5">
+        <!-- Daftar Slide Diisi Otomatis -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC & DATA SLIDE ==================== -->
+  <script>
+    // Data 10 Slide Materi Lengkap Pencegahan Anemia pada Siswi SMK Al-Baisuqi
+    const slidesData = [
+      {
+        tag: "Slide 01 • Pengantar",
+        icon: "sparkles",
+        accent: "coral",
+        title: "Sering Ngantuk di Kelas & Gampang Capek?",
+        subtitle: "Bukan cuma karena begadang ngerjain tugas. Bisa jadi tubuhmu lagi kekurangan sel darah merah!",
+        renderContent: (user) => `
+          <div class="space-y-4">
+            <div class="p-4 rounded-2xl bg-coral-light/70 border border-coral/15">
+              <p class="text-sm text-ink leading-relaxed">
+                Halo <strong>${escapeHtml(user.nama)}</strong>! Sebagai siswi <strong>${escapeHtml(user.kelas)} ${escapeHtml(user.jurusan)}</strong>, aktivitasmu di sekolah pasti padat—mulai dari teori di kelas sampai praktik kejuruan.
+              </p>
+            </div>
+            <p class="text-sm text-muted leading-relaxed">
+              Kalau konsentrasi gampang buyar, kepala sering pusing saat upacara, atau badan terasa lemas seharian, yuk kenali lebih dekat soal <strong>Anemia</strong> dan cara gampang mencegahnya sebelum mengganggu prestasimu.
+            </p>
+            <div class="grid grid-cols-2 gap-3 pt-2">
+              <div class="p-3.5 rounded-2xl bg-paper border border-stone-200/80">
+                <span class="text-xs font-bold text-coral block mb-1">10 Slide Ringkas</span>
+                <span class="text-xs text-muted">Bahasa santai, padat, dan langsung ke inti materi.</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-paper border border-stone-200/80">
+                <span class="text-xs font-bold text-sage block mb-1">Praktis Diterapkan</span>
+                <span class="text-xs text-muted">Panduan makan & minum TTD yang sesuai keseharianmu.</span>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        tag: "Slide 02 • Definisi Dasar",
+        icon: "droplet",
+        accent: "coral",
+        title: "Apa Itu Anemia Sebenarnya?",
+        subtitle: "Anemia terjadi saat kadar Hemoglobin (Hb) dalam darah berada di bawah batas normal.",
+        renderContent: () => `
+          <div class="space-y-4">
+            <p class="text-sm text-ink leading-relaxed">
+              Bayangkan <strong>Hemoglobin (Hb)</strong> itu seperti <em>kurir pengantar oksigen</em> di dalam darah kita. Tugasnya mengangkut oksigen dari paru-paru ke otak dan seluruh otot tubuh.
+            </p>
+            <div class="p-4 rounded-2xl bg-paper border border-stone-200/80 space-y-2.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold text-muted">Batas Normal Hb Remaja Putri:</span>
+                <span class="px-2.5 py-1 rounded-full bg-sage-light text-sage font-bold">≥ 12 g/dL</span>
+              </div>
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold text-muted">Kategori Anemia:</span>
+                <span class="px-2.5 py-1 rounded-full bg-coral-light text-coral font-bold">&lt; 12 g/dL</span>
+              </div>
+            </div>
+            <p class="text-sm text-muted leading-relaxed">
+              Kalau jumlah Hb kurang, pasokan oksigen ke otak ikut berkurang. Akibatnya otak jadi lambat mikir dan badan cepat kehabisan energi.
+            </p>
+          </div>
+        `
+      },
+      {
+        tag: "Slide 03 • Faktor Risiko",
+        icon: "help-circle",
+        accent: "coral",
+        title: "Kenapa Siswi Remaja Lebih Rentan Kena Anemia?",
+        subtitle: "Dibandingkan siswa laki-laki, remaja putri punya risiko berkali-kali lipat lebih tinggi.",
+        renderContent: () => `
+          <div class="space-y-3">
+            <div class="p-4 rounded-2xl bg-paper border border-stone-200/80 flex items-start gap-3.5">
+              <div class="w-8 h-8 rounded-xl bg-coral-light text-coral flex items-center justify-center shrink-0 font-display font-bold text-sm">1</div>
+              <div>
+                <h4 class="text-sm font-bold text-ink">Menstruasi Setiap Bulan</h4>
+                <p class="text-xs text-muted mt-0.5 leading-relaxed">Setiap kali haid, tubuh kehilangan darah sekaligus cadangan zat besi dalam jumlah cukup banyak.</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-paper border border-stone-200/80 flex items-start gap-3.5">
+              <div class="w-8 h-8 rounded-xl bg-coral-light text-coral flex items-center justify-center shrink-0 font-display font-bold text-sm">2</div>
+              <div>
+                <h4 class="text-sm font-bold text-ink">Masa Pertumbuhan Pesat</h4>
+                <p class="text-xs text-muted mt-0.5 leading-relaxed">Tubuh remaja sedang tumbuh cepat sehingga butuh asupan zat besi dan protein lebih tinggi dari biasanya.</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-paper border border-stone-200/80 flex items-start gap-3.5">
+              <div class="w-8 h-8 rounded-xl bg-coral-light text-coral flex items-center justify-center shrink-0 font-display font-bold text-sm">3</div>
+              <div>
+                <h4 class="text-sm font-bold text-ink">Pola Makan & Diet Keliru</h4>
+                <p class="text-xs text-muted mt-0.5 leading-relaxed">Sering skip sarapan, terlalu sering jajan rendah gizi, atau diet ketat tanpa memperhatikan nutrisi.</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        tag: "Slide 04 • Kenali Tandanya",
+        icon: "alert-circle",
+        accent: "coral",
+        title: "Waspadai Gejala 5L dan Tanda Fisiknya",
+        subtitle: "Anemia sering datang diam-diam. Coba cek apakah kamu sering merasakan tanda ini:",
+        renderContent: () => `
+          <div class="space-y-4">
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3.5 py-2 rounded-xl bg-coral-light text-coral font-display font-bold text-xs">1. Lemah</span>
+              <span class="px-3.5 py-2 rounded-xl bg-coral-light text-coral font-display font-bold text-xs">2. Letih</span>
+              <span class="px-3.5 py-2 rounded-xl bg-coral-light text-coral font-display font-bold text-xs">3. Lesu</span>
+              <span class="px-3.5 py-2 rounded-xl bg-coral-light text-coral font-display font-bold text-xs">4. Lelah</span>
+              <span class="px-3.5 py-2 rounded-xl bg-coral-light text-coral font-display font-bold text-xs">5. Lunglai</span>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-paper border border-stone-200/80 space-y-2.5">
+              <p class="text-xs font-bold uppercase tracking-wider text-ink">Tanda Lain yang Mudah Dilihat:</p>
+              <ul class="space-y-2 text-xs text-muted">
+                <li class="flex items-start gap-2">
+                  <span class="text-coral font-bold">•</span>
+                  <span><strong>Wajah, bibir, dan kuku pucat:</strong> Bagian dalam kelopak mata bawah tampak pucat (tidak merah segar).</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-coral font-bold">•</span>
+                  <span><strong>Kunang-kunang (pusing):</strong> Terutama saat tiba-tiba berdiri dari posisi duduk atau jongkok.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-coral font-bold">•</span>
+                  <span><strong>Susah fokus:</strong> Mudah mengantuk saat guru menjelaskan materi di kelas.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+      {
+        tag: "Slide 05 • Dampak Nyata",
+        icon: "trending-down",
+        accent: "coral",
+        title: "Apa Akibatnya Jika Anemia Dibiarkan?",
+        subtitle: "Bukan cuma soal capek hari ini, tapi berdampak ke sekolah dan masa depanmu.",
+        renderContent: () => `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-4 rounded-2xl bg-paper border border-stone-200/80">
+              <span class="text-xs font-bold text-coral block mb-1">1. Nilai & Fokus Turun</span>
+              <p class="text-xs text-muted leading-relaxed">Daya tangkap pelajaran melambat, sulit konsentrasi saat praktik atau ujian sekolah.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-paper border border-stone-200/80">
+              <span class="text-xs font-bold text-coral block mb-1">2. Imunitas Melemah</span>
+              <p class="text-xs text-muted leading-relaxed">Tubuh jadi gampang terserang flu, batuk, atau infeksi ringan lainnya.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-paper border border-stone-200/80">
+              <span class="text-xs font-bold text-coral block mb-1">3. Stamina Drop</span>
+              <p class="text-xs text-muted leading-relaxed">Cepat ngos-ngosan saat olahraga, naik tangga sekolah, atau kegiatan ekstrakurikuler.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-paper border border-stone-200/80">
+              <span class="text-xs font-bold text-coral block mb-1">4. Risiko Jangka Panjang</span>
+              <p class="text-xs text-muted leading-relaxed">Remaja putri adalah calon ibu; anemia yang tidak ditangani berisiko saat kehamilan kelak.</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        tag: "Slide 06 • Solusi Gizi",
+        icon: "utensils",
+        accent: "sage",
+        title: "Makanan Kaya Zat Besi untuk Cegah Anemia",
+        subtitle: "Zat besi dari lauk hewani jauh lebih mudah dan cepat diserap tubuh.",
+        renderContent: () => `
+          <div class="space-y-3">
+            <div class="p-4 rounded-2xl bg-sage-light/70 border border-sage/20">
+              <div class="flex items-center justify-between mb-1.5">
+                <h4 class="text-sm font-bold text-sage-dark">Sumber Hewani (Penyerapan Tinggi)</h4>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-white text-sage">Prioritas Utama</span>
+              </div>
+              <p class="text-xs text-ink leading-relaxed">
+                Hati ayam/sapi, daging merah, ikan kembung, ikan lele, telur, dan kerang. Usahakan selalu ada di piring makanmu!
+              </p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-paper border border-stone-200/80">
+              <h4 class="text-sm font-bold text-ink mb-1.5">Sumber Nabati (Pendamping)</h4>
+              <p class="text-xs text-muted leading-relaxed">
+                Bayam, daun kelor, kangkung, brokoli, tempe, tahu, dan kacang-kacangan. Bagus dikonsumsi rutin bersama sumber vitamin C.
+              </p>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200/70 flex items-center gap-3">
+              <span class="text-xs font-bold text-amber-800">Tips Booster:</span>
+              <span class="text-xs text-amber-900">Kombinasikan dengan buah kaya <strong>Vitamin C</strong> (jeruk, jambu biji, tomat) supaya zat besi terserap maksimal!</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        tag: "Slide 07 • Penghambat Penyerapan",
+        icon: "cup-soda",
+        accent: "coral",
+        title: "Hati-Hati! Kebiasaan Ini Bikin Zat Besi Terbuang",
+        subtitle: "Makan bergizi bisa jadi sia-sia kalau langsung ditutup dengan minuman ini.",
+        renderContent: () => `
+          <div class="space-y-4">
+            <div class="p-4 rounded-2xl bg-coral-light/60 border border-coral/20">
+              <h4 class="text-sm font-bold text-coral mb-1">Hindari Teh, Kopi, dan Susu Setelah Makan!</h4>
+              <p class="text-xs text-ink leading-relaxed">
+                Teh dan kopi mengandung senyawa <strong>Tanin & Kafein</strong>, sedangkan susu tinggi kalsium. Zat-zat ini mengikat zat besi di lambung sehingga gagal diserap darah dan terbuang lewat pencernaan.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-paper border border-stone-200/80 space-y-2">
+              <p class="text-xs font-bold text-ink">Aturan Main yang Benar:</p>
+              <div class="flex items-center gap-2.5 text-xs text-muted">
+                <span class="px-2 py-1 rounded bg-sage-light text-sage font-bold shrink-0">Jeda 2 Jam</span>
+                <span>Beri jarak minimal <strong>1–2 jam</strong> sebelum atau sesudah makan jika ingin minum es teh atau kopi.</span>
+              </div>
+              <div class="flex items-center gap-2.5 text-xs text-muted">
+                <span class="px-2 py-1 rounded bg-sage-light text-sage font-bold shrink-0">Ganti Minum</span>
+                <span>Biasakan minum <strong>air putih</strong> atau jus buah segar saat jam makan siang di kantin sekolah.</span>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        tag: "Slide 08 • Tablet Tambah Darah",
+        icon: "pill",
+        accent: "sage",
+        title: "Kenapa Harus Minum Tablet Tambah Darah (TTD)?",
+        subtitle: "Asupan dari makanan saja sering belum cukup mengejar kebutuhan zat besi siswi.",
+        renderContent: () => `
+          <div class="space-y-4">
+            <p class="text-sm text-ink leading-relaxed">
+              Tablet Tambah Darah (TTD) mengandung <strong>Zat Besi (60 mg)</strong> dan <strong>Asam Folat (400 mcg)</strong> yang membantu tubuh memproduksi sel darah merah baru lebih cepat.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-4 rounded-2xl bg-sage-light/70 border border-sage/20">
+                <span class="text-xs font-bold text-sage-dark block mb-1">Aturan Minum Standar</span>
+                <p class="text-lg font-display font-extrabold text-ink">1 Tablet / Minggu</p>
+                <p class="text-xs text-muted mt-1">Diminum rutin setiap minggu di hari yang sama (misal setiap hari Jumat).</p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-paper border border-stone-200/80">
+                <span class="text-xs font-bold text-coral block mb-1">Saat Sedang Haid</span>
+                <p class="text-lg font-display font-extrabold text-ink">1 Tablet / Hari</p>
+                <p class="text-xs text-muted mt-1">Dianjurkan diminum setiap hari selama masa menstruasi untuk mengganti darah yang keluar.</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        tag: "Slide 09 • Trik Anti-Mual",
+        icon: "check-circle-2",
+        accent: "sage",
+        title: "Cara Minum TTD Biar Nggak Mual & Bau Besi",
+        subtitle: "Banyak siswi malas minum TTD karena takut mual. Ikuti 4 trik simpel ini:",
+        renderContent: () => `
+          <div class="space-y-2.5">
+            <div class="p-3.5 rounded-2xl bg-paper border border-stone-200/80 flex items-center gap-3">
+              <span class="w-7 h-7 rounded-full bg-sage text-white font-display font-bold text-xs flex items-center justify-center shrink-0">1</span>
+              <p class="text-xs text-ink"><strong>Minum malam hari sebelum tidur:</strong> Rasa mual ringan tidak akan terasa saat kamu sudah terlelap.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-paper border border-stone-200/80 flex items-center gap-3">
+              <span class="w-7 h-7 rounded-full bg-sage text-white font-display font-bold text-xs flex items-center justify-center shrink-0">2</span>
+              <p class="text-xs text-ink"><strong>Perut sudah terisi:</strong> Jangan minum saat perut kosong; minumlah setelah makan malam.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-paper border border-stone-200/80 flex items-center gap-3">
+              <span class="w-7 h-7 rounded-full bg-sage text-white font-display font-bold text-xs flex items-center justify-center shrink-0">3</span>
+              <p class="text-xs text-ink"><strong>Telan pakai air putih atau air jeruk:</strong> Vitamin C membantu penyerapan dan mengurangi rasa amis.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-paper border border-stone-200/80 flex items-center gap-3">
+              <span class="w-7 h-7 rounded-full bg-sage text-white font-display font-bold text-xs flex items-center justify-center shrink-0">4</span>
+              <p class="text-xs text-ink"><strong>Wajar jika BAB berwarna gelap:</strong> Itu tanda zat besi sedang diproses tubuh dan bukan efek berbahaya.</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        tag: "Slide 10 • Mitos vs Fakta & Rangkuman",
+        icon: "award",
+        accent: "sage",
+        title: "Mitos vs Fakta & Komitmen Sehatmu",
+        subtitle: "Jangan sampai termakan info keliru soal anemia dan Tablet Tambah Darah!",
+        renderContent: (user) => `
+          <div class="space-y-3">
+            <div class="p-3.5 rounded-2xl bg-paper border border-stone-200/80 space-y-1.5">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-coral-light text-coral font-bold text-[10px]">MITOS</span>
+                <span class="text-xs font-semibold text-ink">"Anemia itu sama dengan tekanan darah rendah."</span>
+              </div>
+              <div class="flex items-start gap-2 pt-1">
+                <span class="px-2 py-0.5 rounded bg-sage-light text-sage font-bold text-[10px] shrink-0">FAKTA</span>
+                <span class="text-xs text-muted">Beda! Anemia adalah kurangnya sel darah merah/Hb, sedangkan darah rendah (hipotensi) adalah tekanan pompa darah di pembuluh yang rendah.</span>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-paper border border-stone-200/80 space-y-1.5">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-coral-light text-coral font-bold text-[10px]">MITOS</span>
+                <span class="text-xs font-semibold text-ink">"Minum TTD bikin badan jadi gemuk atau tekanan darah naik."</span>
+              </div>
+              <div class="flex items-start gap-2 pt-1">
+                <span class="px-2 py-0.5 rounded bg-sage-light text-sage font-bold text-[10px] shrink-0">FAKTA</span>
+                <span class="text-xs text-muted">TTD tidak mengandung lemak/kalori berlebih dan tidak menyebabkan hipertensi. Justru bikin tubuh lebih bugar!</span>
+              </div>
+            </div>
+
+            <!-- Kartu Selesai -->
+            <div class="p-4 rounded-2xl bg-sage text-white mt-2 flex items-center justify-between gap-3">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider opacity-85">Selesai Membaca • SMK Al-Baisuqi</p>
+                <p class="text-sm font-display font-bold mt-0.5">Terima kasih, ${escapeHtml(user.nama)} (${escapeHtml(user.kelas)} - ${escapeHtml(user.jurusan)})!</p>
+                <p class="text-xs opacity-90 mt-0.5">Yuk jaga pola makan bergizi & rutin minum TTD seminggu sekali.</p>
+              </div>
+              <button onclick="goToSlide(0)" class="px-3 py-2 rounded-xl bg-white text-sage font-bold text-xs shrink-0 hover:bg-stone-100 transition cursor-pointer">
+                Ulangi
+              </button>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    // State Aplikasi
+    let currentSlideIndex = 0;
+    let userData = null;
+
+    // Elemen DOM
+    const loginView = document.getElementById('login-view');
+    const appView = document.getElementById('app-view');
+    const loginForm = document.getElementById('login-form');
+    const loginError = document.getElementById('login-error');
+
+    // Fungsi Keamanan XSS Dasar
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Inisialisasi Saat Halaman Dimuat
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      const savedUser = localStorage.getItem('albaisuqi_anemia_user');
+      if (savedUser) {
+        try {
+          userData = JSON.parse(savedUser);
+          if (userData && userData.nama && userData.kelas && userData.jurusan) {
+            enterApp();
+          }
+        } catch (e) {
+          localStorage.removeItem('albaisuqi_anemia_user');
+        }
+      }
+    });
+
+    // Handler Submit Login
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nama = document.getElementById('input-nama').value.trim();
+      const kelas = document.getElementById('input-kelas').value.trim();
+      const jurusan = document.getElementById('input-jurusan').value.trim();
+
+      if (!nama || !kelas || !jurusan) {
+        loginError.classList.remove('hidden');
+        return;
+      }
+
+      loginError.classList.add('hidden');
+      userData = { nama, kelas, jurusan };
+      localStorage.setItem('albaisuqi_anemia_user', JSON.stringify(userData));
+      enterApp();
+    });
+
+    // Masuk ke Tampilan Slide Materi
+    function enterApp() {
+      loginView.classList.add('hidden');
+      appView.classList.remove('hidden');
+
+      // Set Profil Header
+      document.getElementById('display-nama').textContent = userData.nama;
+      document.getElementById('display-kelas-jurusan').textContent = `${userData.kelas} • ${userData.jurusan}`;
+      document.getElementById('user-avatar').textContent = userData.nama.charAt(0).toUpperCase();
+
+      buildTocList();
+      renderSlide(0);
+    }
+
+    // Keluar / Ganti Data Siswi
+    function logoutUser() {
+      localStorage.removeItem('albaisuqi_anemia_user');
+      userData = null;
+      currentSlideIndex = 0;
+      loginForm.reset();
+      appView.classList.add('hidden');
+      loginView.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    // Render Slide Aktif
+    function renderSlide(index) {
+      currentSlideIndex = index;
+      const slide = slidesData[index];
+      const slideCard = document.getElementById('slide-card');
+
+      // Reset animasi
+      slideCard.classList.remove('slide-enter');
+      void slideCard.offsetWidth; // trigger reflow
+      slideCard.classList.add('slide-enter');
+
+      const accentBadgeClass = slide.accent === 'sage' 
+        ? 'bg-sage-light text-sage' 
+        : 'bg-coral-light text-coral';
+
+      slideCard.innerHTML = `
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full ${accentBadgeClass} text-xs font-bold">
+              <i data-lucide="${slide.icon}" class="w-3.5 h-3.5"></i>
+              <span>${slide.tag}</span>
+            </span>
+          </div>
+
+          <h2 class="font-display text-xl sm:text-2xl font-extrabold text-ink leading-snug mb-2">
+            ${slide.title}
+          </h2>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed mb-6">
+            ${slide.subtitle}
+          </p>
+
+          <div>
+            ${slide.renderContent(userData)}
+          </div>
+        </div>
+      `;
+
+      updateNavigationUI();
+      lucide.createIcons();
+    }
+
+    // Update Tombol Navigasi, Progress Bar, dan Dots
+    function updateNavigationUI() {
+      const total = slidesData.length;
+      const current = currentSlideIndex + 1;
+
+      // Update Badge Counter & Progress Bar
+      document.getElementById('slide-counter-badge').textContent = `${current} / ${total}`;
+      document.getElementById('progress-bar').style.width = `${(current / total) * 100}%`;
+
+      // Update Tombol Prev
+      const btnPrev = document.getElementById('btn-prev');
+      btnPrev.disabled = currentSlideIndex === 0;
+
+      // Update Tombol Next
+      const btnNext = document.getElementById('btn-next');
+      const btnNextText = document.getElementById('btn-next-text');
+      if (currentSlideIndex === total - 1) {
+        btnNextText.textContent = 'Selesai';
+        btnNext.classList.replace('bg-coral', 'bg-sage');
+        btnNext.classList.replace('hover:bg-coral-dark', 'hover:bg-sage-dark');
+      } else {
+        btnNextText.textContent = 'Lanjut';
+        btnNext.classList.replace('bg-sage', 'bg-coral');
+        btnNext.classList.replace('hover:bg-sage-dark', 'hover:bg-coral-dark');
+      }
+
+      // Update Dots Indikator
+      const dotsContainer = document.getElementById('slide-dots');
+      dotsContainer.innerHTML = slidesData.map((_, idx) => `
+        <button 
+          onclick="goToSlide(${idx})" 
+          aria-label="Ke slide ${idx + 1}"
+          class="h-2 rounded-full transition-all cursor-pointer ${idx === currentSlideIndex ? 'w-6 bg-coral' : 'w-2 bg-stone-300 hover:bg-stone-400'}"
+        ></button>
+      `).join('');
+
+      // Highlight Item Aktif di Modal TOC
+      document.querySelectorAll('.toc-item').forEach((el, idx) => {
+        if (idx === currentSlideIndex) {
+          el.classList.add('bg-coral-light/60', 'border-coral/30');
+        } else {
+          el.classList.remove('bg-coral-light/60', 'border-coral/30');
+        }
+      });
+    }
+
+    function nextSlide() {
+      if (currentSlideIndex < slidesData.length - 1) {
+        renderSlide(currentSlideIndex + 1);
+      } else {
+        // Jika di slide terakhir, buka daftar materi atau beri umpan balik visual
+        toggleTocModal();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlideIndex > 0) {
+        renderSlide(currentSlideIndex - 1);
+      }
+    }
+
+    function goToSlide(index) {
+      renderSlide(index);
+      const modal = document.getElementById('toc-modal');
+      if (!modal.classList.contains('hidden')) {
+        modal.classList.add('hidden');
+      }
+    }
+
+    // Membangun Daftar Isi (TOC)
+    function buildTocList() {
+      const tocList = document.getElementById('toc-list');
+      tocList.innerHTML = slidesData.map((slide, idx) => `
+        <button 
+          onclick="goToSlide(${idx})"
+          class="toc-item w-full text-left p-3 rounded-xl border border-transparent hover:bg-paper transition flex items-center gap-3 cursor-pointer"
+        >
+          <span class="w-6 h-6 rounded-lg bg-stone-100 text-ink font-display font-bold text-xs flex items-center justify-center shrink-0">
+            ${idx + 1}
+          </span>
+          <div class="min-w-0">
+            <p class="text-xs font-bold text-ink truncate">${slide.title}</p>
+            <p class="text-[11px] text-muted truncate">${slide.tag}</p>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function toggleTocModal() {
+      const modal = document.getElementById('toc-modal');
+      modal.classList.toggle('hidden');
+      updateNavigationUI();
+      lucide.createIcons();
+    }
+
+    // Navigasi Keyboard (Panah Kiri & Kanan)
+    document.addEventListener('keydown', (e) => {
+      if (appView.classList.contains('hidden')) return;
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    // Navigasi Swipe Layar Sentuh HP
+    let touchStartX = 0;
+    let touchEndX = 0;
+    const touchArea = document.getElementById('slide-touch-area');
+
+    touchArea.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    touchArea.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      handleSwipe();
+    }, { passive: true });
+
+    function handleSwipe() {
+      const swipeThreshold = 50;
+      if (touchEndX < touchStartX - swipeThreshold) {
+        nextSlide(); // Geser kiri -> slide berikutnya
+      }
+      if (touchEndX > touchStartX + swipeThreshold) {
+        prevSlide(); // Geser kanan -> slide sebelumnya
+      }
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Edukasi Anemia</title>
+  <style>
+    /* Kode CSS lain milikmu... */
+
+    body {
+      padding-bottom: 80px; /* Letakkan di sini */
+    }
+  </style>
+</head>
+<body>
+  <!-- Isi halaman website -->
+</body>
+</html>
+    }
+  </script>
+</body>
+</html>
